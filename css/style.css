@@ -1,0 +1,47 @@
+/* 「10日後、魔王を倒す。」 スタイル */
+:root {
+  color-scheme: dark;
+  --bg: #120d26; --bg2: #1d1640; --win: #211a48; --win2: #2b2260;
+  --ink: #fff6e0; --mute: #b9b0d9; --line: #fff6e0;
+  --gold: #ffd84f; --red: #ff4f6b; --green: #59d98e; --blue: #4fa3ff; --purple: #b76bff;
+  --pix: 'DotGothic16', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', monospace;
+}
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  margin: 0; color: var(--ink); font: 16px/1.5 var(--pix); overflow-x: clip;
+  background: radial-gradient(ellipse at 50% -10%, #3b2a7a 0%, var(--bg) 60%) fixed, var(--bg);
+  user-select: none; -webkit-user-select: none;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+#app { max-width: 520px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; padding: 10px 10px 24px; position: relative; }
+
+/* ウィンドウ（RPGの枠） */
+.win {
+  background: var(--win); border: 3px solid var(--line); border-radius: 6px;
+  box-shadow: 0 0 0 3px #0a0718, inset 0 0 0 2px #3d3280; padding: 10px 12px;
+}
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 14px;
+  background: var(--win2); border: 3px solid var(--line); border-radius: 6px; box-shadow: 0 4px 0 #0a0718;
+  transition: transform .06s, box-shadow .06s;
+}
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #0a0718; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.gold { background: linear-gradient(#ffe682, #e9b81f); color: #2a1a00; border-color: #fff6e0; }
+.btn.red { background: #8a1f2f; }
+.btn.small { min-height: 40px; padding: 4px 10px; font-size: 14px; }
+.btn img { width: 24px; height: 24px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.grow { flex: 1; }
+.mute { color: var(--mute); }
+.tag { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 13px; line-height: 20px; border: 2px solid currentColor; }
+.bar { height: 12px; background: #0a0718; border: 2px solid var(--line); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(#8fffb8, #2fbf6a); transition: width .35s; }
+.bar.low i { background: linear-gradient(#ffd08f, #e8792a); }
+.bar.crit i { background: linear-gradient(#ff9aa8, #d92b45); }
+.bar.boss i { background: linear-gradient(#ff8f8f, #a3132b); }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
